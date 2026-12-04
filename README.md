@@ -1,5 +1,13 @@
 # resolve-docker-host-ip
 
+> **No longer needed.** Docker can add this host entry itself (Docker 20.10 and later), on Linux too:
+> `docker run --add-host=host.docker.internal:host-gateway ...`, or in Docker Compose:
+> ```yaml
+> extra_hosts:
+>   - "host.docker.internal:host-gateway"
+> ```
+> The Docker image stays available on Docker Hub for existing builds.
+
 On MAC and Windows the `host.docker.internal` hostname resolves to the docker gateway host IP by default, but on Linux this is not available yet.
 This shell script is for adding the same `host.docker.internal` entry to the hosts file in the container on Linux.
 
